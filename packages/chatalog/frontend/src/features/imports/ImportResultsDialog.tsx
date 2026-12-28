@@ -532,9 +532,9 @@ export function ImportResultsDialog({
         )}
 
         <Typography variant="body2" sx={{ mb: 2 }}>
-          Set default Subject/Topic labels below, then tweak each note as needed.
-          You can either pick from the list or type new labels. Changing a
-          default updates any rows whose Subject/Topic you haven&apos;t manually
+          Enter Subject/Topic labels below, then tweak each note as needed.
+          You can either pick from the list or type new labels. Changing these
+          labels updates any rows whose Subject/Topic you haven&apos;t manually
           edited yet. Select a row to see the full note body in the preview panel.
         </Typography>
 
@@ -549,7 +549,7 @@ export function ImportResultsDialog({
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Default Subject label"
+                label="Enter Subject label"
                 size="small"
                 sx={{ minWidth: 220 }}
               />
@@ -566,7 +566,7 @@ export function ImportResultsDialog({
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Default Topic label"
+                label="Enter Topic label"
                 size="small"
                 sx={{ minWidth: 220 }}
               />
@@ -1469,7 +1469,7 @@ export function ImportResultsDialog({
         <Tooltip
           title={
             missingDefaultLabels
-              ? 'Enter a Default Subject label and a Default Topic label to import'
+              ? 'Enter a Subject label and a Topic label to import'
               : archivedBlockMessage
           }
         >

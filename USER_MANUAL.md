@@ -93,7 +93,7 @@ Archive a subject you don't need for now to keep it out of the way. Nothing is d
 An archived subject, with its topics and notes:
 - **Left panel**: moves into the collapsed **Archived (n)** group at the bottom of the Subjects & Topics tree.
 - **Subject pickers**: isn't offered when choosing where to import, move, capture, or file something. Typing its name shows *“…” is archived. Unarchive it in Manage Hierarchy first.* and blocks the action. A note already in an archived subject can still be edited, and its notes can still be moved to another topic or out of it.
-- **Imports**: nothing can be imported into it. **Review Imported Notes** disables **Import** while a selected row or the default subject names it, and Chatworthy's **Capture Recipe** reports the same message if **Recipes** is archived. A new subject can't take its name either.
+- **Imports**: nothing can be imported into it. **Review Imported Notes** disables **Import** while a selected row or the **Enter Subject label** field names it, and Chatworthy's **Capture Recipe** reports the same message if **Recipes** is archived. A new subject can't take its name either.
 - **Search**: its notes still appear, tagged **archived**. Use **Add filters… → Archived subjects** or `archived:no` / `archived:only` to leave them out or show only them.
 - **Ask Claude (all notes)**: leaves its notes out.
 - **Links**: links, relations, and bookmarked URLs to it keep working. Its overview, topic, and note pages show an *Archived subject* banner with an **Unarchive** button.
@@ -184,7 +184,7 @@ Limits: 100 MB for chat exports.
 
 #### Review Imported Notes (chat exports)
 - **Import mode** (multi-turn chats): **One note per turn** or **Single note for entire conversation**. A warning appears when a single note would exceed the 8,000-character embedding limit, because only the first ~8,000 characters are indexed for semantic search.
-- **Default Subject / Topic labels** apply to every row you haven't edited by hand. From the top bar's **Import file** they start empty. From a topic's **Import File** they start as that subject and topic.
+- **Enter Subject label** and **Enter Topic label**, above the table, apply to every row you haven't edited by hand. From the top bar's **Import file** they start empty. From a topic's **Import File** they start as that subject and topic.
 - Each row has an include checkbox, an editable title, Subject/Topic fields, and a **Dupes** indicator:
   - ✓ no duplicate turns
   - ⚠ some turns already exist in Chatalog
