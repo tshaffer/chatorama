@@ -254,6 +254,21 @@ function App() {
     return () => { dead = true; ws?.close(); };
   }, [selectedSessionId, fetchSessions, fetchSession]);
 
+  // When a different session is loaded, show its most recent prompt in the
+  // conversation pane (matches the top item of the newest-first prompt list).
+  // Keyed on session id so live refreshes of the same session don't move the view.
+  const lastScrolledSessionRef = useRef<string>('');
+  useEffect(() => {
+    if (!sessionData || selectedSessionId === lastScrolledSessionRef.current) return;
+    const prompts = sessionData.userPrompts;
+    if (prompts.length === 0) return;
+    lastScrolledSessionRef.current = selectedSessionId;
+    const latest = prompts[prompts.length - 1].turnIndex;
+    requestAnimationFrame(() => {
+      turnRefs.current.get(latest)?.scrollIntoView({ block: 'start' });
+    });
+  }, [sessionData, selectedSessionId]);
+
   const handleSelectAll = () => {
     if (!sessionData) return;
     setChecked(new Set(sessionData.userPrompts.map(p => p.turnIndex)));
@@ -360,7 +375,7 @@ function App() {
           {!switching && sessionData && !hasPrompts && (
             <div className="empty">No prompts found in this session.</div>
           )}
-          {!switching && sessionData && sessionData.userPrompts.map(p => (
+          {!switching && sessionData && [...sessionData.userPrompts].reverse().map(p => (
             <div
               key={p.turnIndex}
               className={`turn-item${checked.has(p.turnIndex) ? ' selected' : ''}`}
